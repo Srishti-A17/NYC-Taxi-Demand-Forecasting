@@ -3,7 +3,7 @@
 
 **NYU CUSP | Machine Learning for Cities (CUSP-GX 7033) | Spring 2026**
 
-**Team:** Srishti Ananya · Yiling Xu · Yuan Zou · Hao Wang
+
 
 ---
 
@@ -60,7 +60,7 @@ nyc-taxi-demand-forecasting/
 
 ## Methodology
 
-### Part 1 — Data Pipeline (Yiling Xu)
+### Part 1 — Data Pipeline 
 
 - Loaded 12 monthly parquet files of NYC yellow taxi trips
 - Aggregated trip counts to **hourly zone-level** using `tpep_pickup_datetime` floored to hour and `PULocationID`
@@ -74,7 +74,7 @@ nyc-taxi-demand-forecasting/
 
 ---
 
-### Part 2 — Feature Engineering (Srishti Ananya)
+### Part 2 — Feature Engineering 
 
 Built 17 features across four groups from the merged base dataset:
 
@@ -128,14 +128,14 @@ This makes it **zone-specific and hour-specific** — unlike city-wide disruptio
 
 ---
 
-### Part 3 — Train/Test Split (Srishti Ananya)
+### Part 3 — Train/Test Split (
 
 Two strategies were evaluated:
 
 | Strategy | y_train mean | y_test mean | Decision |
 |---|---|---|---|
-| Chronological 80/20 | -6.16 | +24.65 | ❌ Seasonal bias (Nov/Dec in test) |
-| Random 80/20 (seed=42) | ~0.00 | ~0.00 | ✅ Used |
+| Chronological 80/20 | -6.16 | +24.65 | (not used) Seasonal bias (Nov/Dec in test) |
+| Random 80/20 (seed=42) | ~0.00 | ~0.00 | Used |
 
 The chronological split concentrated November and December 2024 (high holiday demand) entirely in the test set, introducing systematic seasonal bias. The random split draws evenly across all twelve months, ensuring balanced train and test distributions.
 
@@ -146,7 +146,7 @@ x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2, random_
 
 ---
 
-### Part 4 — GP Regression and Anomaly Detection (Yuan Zou)
+### Part 4 — GP Regression and Anomaly Detection 
 
 - Fitted a **Gaussian Process Regression** model on a 5,000-row sample (GP scales as O(n³); full dataset infeasible)
 - Kernel: `ConstantKernel × RBF + WhiteKernel`
@@ -170,7 +170,7 @@ Disruption periods show **~50% higher anomaly rate** and **2× higher mean resid
 
 ---
 
-### Part 5 — Bayesian Network and DBSCAN (Hao Wang)
+### Part 5 — Bayesian Network and DBSCAN 
 
 #### Bayesian Network
 - Fixed structure: `subway_drop, rush, wknd, zone_group → taxi_anom`
